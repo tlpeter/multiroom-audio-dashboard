@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0-beta.9
+
+- New style **Hifi rack** and new visualization **LED-spectrum (hifi)**, inspired by an 80s stereo graphic equalizer: red LED segments with peak hold and EQ sliders drawn as hardware faders (dark slot, tick marks, zero line, silver knob). The LED spectrum can also be chosen in the other styles. (#45)
+- With **Live Music Assistant** the LED spectrum uses the same mono source levels as the regular spectrum (before the board settings, no separate left/right); with **Demo-animatie** it is an animation. The faders control the same `number` entities as before; no new commands and nothing changes on load.
+- Twelve columns on narrow screens, sixteen on wider ones; invalid level data is ignored and the LEDs go dark when playback stops.
+
 ## 2.2.0-beta.8
 
 - New **Muziek zoeken** section: search Music Assistant from the card with filters (all, tracks, albums, artists, playlists) and play a result now, next or at the end of the queue. Uses HA's `media_player.search_media` (response data) and `media_player.play_media` with `enqueue` on the main player, or the first configured speaker that supports searching. Only searches and plays after a click; results are validated, capped at 40, escaped and bound to the player that was searched; stale answers are ignored. (#38)

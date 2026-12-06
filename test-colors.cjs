@@ -38,9 +38,24 @@ next.c._change({target:{dataset:{appearance:'visual'},value:'analog'}});
 next.c._setSkin('midnight');next.c._setSkin('modern');assert.equal(next.c._visual,'analog','Each skin remembers its own visual choice');
 next.c._setSkin('vintage');assert.equal(next.c._colors.meter,'#ccddee');
 const restored=card();assert.equal(restored.c._skin,'vintage');assert.equal(restored.c._visual,'analog');assert.equal(restored.c._colors.meter,'#ccddee');
-for(const id of ['modern','retro','vintage','midnight']){restored.c._setSkin(id);assert.equal(restored.c._skin,id);assert.equal(restored.c._q('[data-appearance=skin]').value,id);}
-restored.c._setSkin('__proto__');assert.equal(restored.c._skin,'midnight');
+for(const id of ['modern','retro','vintage','midnight','rack']){restored.c._setSkin(id);assert.equal(restored.c._skin,id);assert.equal(restored.c._q('[data-appearance=skin]').value,id);}
+restored.c._setSkin('__proto__');assert.equal(restored.c._skin,'rack');
+assert.equal(restored.c._visual,'led','Hifi rack starts with the LED spectrum');assert.equal(restored.c._q('canvas').hidden,false);assert.equal(restored.c._q('.freq').hidden,false);assert.equal(restored.c._q('.analog-meters').hidden,true);
+restored.c._change({target:{dataset:{appearance:'visual'},value:'nonsense'}});assert.equal(restored.c._visual,'led','Unknown visuals are ignored');
+restored.c._setSkin('modern');restored.c._change({target:{dataset:{appearance:'visual'},value:'led'}});assert.equal(restored.c._visual,'led');
+const ledReload=card();assert.equal(ledReload.c._skin,'modern');assert.equal(ledReload.c._visual,'led','LED choice survives a reload');
+function fakeCtx(){const fills=[];let style='';return {fills,ctx:{set fillStyle(v){style=v;},get fillStyle(){return style;},fillRect(x,y,w,h){fills.push({style,x,y,w,h});}}};}
+const led=card().c;led._canvasColors={bar:'#ff0000',peak:'#ffffff',off:'#220000'};
+let f=fakeCtx();led._drawLed(f.ctx,480,144,1000,1,true,true,{bars:Array(48).fill(.5)});
+const rows=16,cols=16;assert.equal(f.fills.length,rows*cols);assert.equal(f.fills.filter(r=>r.style==='#ff0000').length,cols*8,'Half level lights half of every column');
+f=fakeCtx();led._drawLed(f.ctx,480,144,1100,1,true,true,{bars:Array(48).fill(0)});
+assert.equal(f.fills.filter(r=>r.style==='#ffffff').length,cols,'Peak hold stays briefly after the level drops');
+f=fakeCtx();led._drawLed(f.ctx,480,144,3000,1,true,true,{bars:[NaN,'x',-4,99,null]});
+assert.ok(f.fills.every(r=>Number.isFinite(r.y)&&['#ff0000','#ffffff','#220000'].includes(r.style)),'Invalid levels stay bounded');
+f=fakeCtx();led._drawLed(f.ctx,480,144,4000,1,false,false,null);
+assert.ok(f.fills.every(r=>r.style==='#220000'),'Paused player shows unlit segments');
+f=fakeCtx();led._drawLed(f.ctx,360,120,5000,1,false,true,null);assert.equal(f.fills.length,12*13,'Narrow screens use fewer columns');
 assert.match(restored.c._analogMeter('Links'),/bronmeter in VU-stijl/);
 blocked=true;next=card();next.c._applyColors(true);assert.match(next.c._q('.color-status').textContent,/deze sessie/);
-console.log('Appearance checks passed: four skins, independent colors/visuals, old storage migration, reload persistence, contrast, invalid/blocked storage. No HA commands involved.');
+console.log('Appearance checks passed: five skins, LED spectrum, independent colors/visuals, old storage migration, reload persistence, contrast, invalid/blocked storage. No HA commands involved.');
 
