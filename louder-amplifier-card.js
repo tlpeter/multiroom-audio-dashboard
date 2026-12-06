@@ -1,4 +1,4 @@
-/* Multiroom Audio Dashboard v2.2.0-beta.8 — four styles, local colors and Music Assistant audio relay. */
+/* Multiroom Audio Dashboard v2.2.0-beta.9 — five styles, local colors and Music Assistant audio relay. */
 (() => {
   const TAG = 'multiroom-audio-dashboard';
   const LEGACY_TAG = 'louder-amplifier-card';
@@ -18,8 +18,10 @@
     modern:{name:'Modern spectrum',visual:'spectrum',colors:PALETTES.lime},
     retro:{name:'Retro spectrum',visual:'spectrum',colors:PALETTES.lime},
     vintage:{name:'Vintage hifi',visual:'analog',colors:{accent:'#ad6c2a',peak:'#b36b28',background:'#c7cac2',meter:'#f2e4b9'}},
-    midnight:{name:'Midnight studio',visual:'spectrum',colors:{accent:'#e0a35d',peak:'#f57b69',background:'#131313',meter:'#f4dfaa'}}
+    midnight:{name:'Midnight studio',visual:'spectrum',colors:{accent:'#e0a35d',peak:'#f57b69',background:'#131313',meter:'#f4dfaa'}},
+    rack:{name:'Hifi rack',visual:'led',colors:{accent:'#ff3b24',peak:'#ffb38f',background:'#141414',meter:'#f4dfaa'}}
   };
+  const VISUALS=['spectrum','analog','led'];
   const rgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
   const mix = (a,b,t) => '#'+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
   const luminance = h => rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
@@ -123,6 +125,9 @@
     .studio[data-skin=midnight] .retro-rack{grid-template-columns:1fr}.studio[data-skin=midnight] .retro-deck{grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);align-items:center;gap:24px}.studio[data-skin=midnight] .boards{grid-template-columns:1fr 1fr}.studio[data-skin=midnight] .retro-deck>.card{background:transparent;box-shadow:none;border-color:transparent}.studio[data-skin=midnight] .screen{background:transparent;border-color:transparent;padding:0;color:var(--ink)}.studio[data-skin=midnight] .track strong{font-size:28px;color:var(--ink)}.studio[data-skin=midnight] .track small,.studio[data-skin=midnight] .time,.studio[data-skin=midnight] .freq,.studio[data-skin=midnight] .demo-line{color:var(--muted)}.studio[data-skin=midnight] .spectrum{height:65px}.studio[data-skin=midnight] .track-icon{display:grid;width:84px;height:84px;border-radius:50%;font-size:0;background:repeating-radial-gradient(circle,var(--retro-bg) 0px,var(--retro-bg) 3px,var(--line) 4px,var(--retro-bg) 5px)}.studio[data-skin=midnight] .track-icon:after{content:'♫';display:grid;place-items:center;font-size:23px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--retro-accent-ink)}
     @media(max-width:900px){.appearance-grid{grid-template-columns:1fr 1fr}.studio[data-skin=vintage] .retro-deck{grid-template-columns:minmax(0,1.6fr) minmax(180px,1fr)}.analog-meters{gap:8px}.analog-meter{padding:2px}}
     @media(max-width:700px){.appearance-selects,.appearance-grid{grid-template-columns:1fr}.studio[data-skin=vintage] .retro-deck,.studio[data-skin=midnight] .retro-deck,.studio[data-skin=vintage] .boards,.studio[data-skin=midnight] .boards{grid-template-columns:1fr}.studio[data-skin=vintage]{border-left-width:6px;border-right-width:6px}.studio[data-skin=vintage] h1{font-size:25px}.studio[data-skin=vintage] .master .dial{margin:12px 0 16px}.studio[data-skin=vintage] .master-wrap{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center}.studio[data-skin=vintage] .master .mute-master{width:100%;font-size:11px}.studio[data-skin=midnight] .track strong{font-size:23px}.studio[data-skin=midnight] .track-icon{width:62px;height:62px}.studio[data-skin=midnight] .retro-deck{gap:0}}
+    .studio[data-skin=rack]{background:var(--retro-bg);border:1px solid #2b2b2b;border-top:4px solid #3b3b3b;border-radius:6px}.studio[data-skin=rack] .card{background:var(--retro-panel);border:1px solid var(--line);border-radius:4px;box-shadow:inset 0 1px 0 #ffffff12}.studio[data-skin=rack] button,.studio[data-skin=rack] select,.studio[data-skin=rack] .nav a{border-radius:3px}.studio[data-skin=rack] .screen{background:var(--retro-screen-bg);border:2px solid #050505;border-radius:3px;box-shadow:inset 0 0 0 1px #3a1010}.studio[data-skin=rack] .eyebrow,.studio[data-skin=rack] .eq-axis,.studio[data-skin=rack] .band .hz,.studio[data-skin=rack] .freq{text-transform:uppercase;letter-spacing:1.2px}.studio[data-skin=rack] h1{text-transform:uppercase;letter-spacing:2px;font-size:22px}.studio[data-skin=rack] .presets,.studio[data-skin=rack] .appearance,.studio[data-skin=rack] .tabs{border-radius:3px}
+    .studio[data-skin=rack] .eq-bands{background:#0c0c0c;border:1px solid #2c2c2c;border-radius:3px;padding:10px 6px;gap:4px}.studio[data-skin=rack] .band output{color:var(--accent);font-family:ui-monospace,Consolas,monospace}.studio[data-skin=rack] .band input{-webkit-appearance:none;appearance:none;width:32px;height:124px;cursor:pointer;background:linear-gradient(90deg,transparent 13px,#030303 13px,#030303 19px,transparent 19px),linear-gradient(#ffffff66,#ffffff66) center/100% 1px no-repeat,repeating-linear-gradient(180deg,#ffffff38 0 1px,transparent 1px 10px) left 5px/6px calc(100% - 10px) no-repeat,repeating-linear-gradient(180deg,#ffffff38 0 1px,transparent 1px 10px) right 5px/6px calc(100% - 10px) no-repeat}.studio[data-skin=rack] .band input::-webkit-slider-runnable-track{background:transparent;border:0}.studio[data-skin=rack] .band input::-moz-range-track{background:transparent;border:0}.studio[data-skin=rack] .band input::-moz-range-progress{background:transparent}.studio[data-skin=rack] .band input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:14px;border:1px solid #1a1a1a;border-radius:2px;background:linear-gradient(#f1f1f1,#a3a3a3 44%,#3a3a3a 48%,#3a3a3a 52%,#d9d9d9 56%,#8c8c8c)}.studio[data-skin=rack] .band input::-moz-range-thumb{width:26px;height:14px;border:1px solid #1a1a1a;border-radius:2px;background:linear-gradient(#f1f1f1,#a3a3a3 44%,#3a3a3a 48%,#3a3a3a 52%,#d9d9d9 56%,#8c8c8c)}.studio[data-skin=rack] .band input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.studio[data-skin=rack] .band input:disabled{cursor:default;opacity:.55}
+    @media(max-width:700px){.studio[data-skin=rack] h1{font-size:18px}.studio[data-skin=rack] .retro-deck,.studio[data-skin=rack] .boards{grid-template-columns:1fr}}
   `;
   // Custom starting curves in dB, ordered by the board's exposed frequencies.
   const FREQUENCIES = ['20hz','31_5hz','50hz','80hz','125hz','200hz','315hz','500hz','800hz','1250hz','2000hz','3150hz','5000hz','8000hz','16000hz'];
@@ -295,13 +300,13 @@
         for(const id of Object.keys(SKINS))if(saved?.themes?.[id]&&typeof saved.themes[id]==='object'){
           const theme={...SKINS[id].colors,visual:SKINS[id].visual};
           for(const key of COLOR_KEYS)if(HEX.test(saved.themes[id][key]||''))theme[key]=saved.themes[id][key];
-          if(['spectrum','analog'].includes(saved.themes[id].visual))theme.visual=saved.themes[id].visual;
+          if(VISUALS.includes(saved.themes[id].visual))theme.visual=saved.themes[id].visual;
           this._themes[id]=theme;
         }
         this._colors={...SKINS[this._skin].colors,...this._themes[this._skin]};
         this._visual=this._themes[this._skin]?.visual||SKINS[this._skin].visual;
         for(const key of COLOR_KEYS)if(HEX.test(saved?.[key]||''))this._colors[key]=saved[key];
-        if(['spectrum','analog'].includes(saved?.visual))this._visual=saved.visual;
+        if(VISUALS.includes(saved?.visual))this._visual=saved.visual;
         if(['live','demo'].includes(saved?.source))this._source=saved.source;
       }catch{}
     }
@@ -315,10 +320,10 @@
     _applyColors(persist=false) {
       const c=this._colors,bg=c.background,fg=ink(bg),panel=mix(bg,fg,.07),line=mix(bg,fg,.28);
       let muted=mix(bg,fg,.72);if(contrast(bg,muted)<4.5||contrast(panel,muted)<4.5)muted=fg;
-      const screen=this._skin==='vintage'?panel:this._skin==='midnight'?bg:'#0b100b',screenInk=ink(screen);
+      const screen=this._skin==='vintage'?panel:this._skin==='midnight'?bg:this._skin==='rack'?'#0f0505':'#0b100b',screenInk=ink(screen);
       const bar=contrast(c.accent,screen)>=3?c.accent:mix(c.accent,screenInk,.65),peak=contrast(c.peak,screen)>=3?c.peak:mix(c.peak,screenInk,.65);
       const meter=c.meter||PALETTES.lime.meter,meterInk=ink(meter),needle=contrast(c.peak,meter)>=3?c.peak:mix(c.peak,meterInk,.55);
-      this._canvasColors={bar,peak,grid:mix(screen,screenInk,.14)};
+      this._canvasColors={bar,peak,grid:mix(screen,screenInk,.14),off:mix(screen,bar,.16)};
       const vars={bg,panel,line,ink:fg,muted,accent:c.accent,'accent-ink':ink(c.accent),scheme:fg==='#ffffff'?'dark':'light','screen-bg':screen,'screen-ink':bar,'screen-muted':mix(screen,screenInk,.72),bar,'meter-bg':meter,'meter-ink':meterInk,'meter-needle':needle};
       for(const [name,value]of Object.entries(vars))this.style.setProperty('--retro-'+name,value);
       this._all('[data-color]').forEach(el=>{el.value=c[el.dataset.color];this._q('[data-color-out="'+el.dataset.color+'"]').textContent=c[el.dataset.color].toUpperCase();});
@@ -346,7 +351,7 @@
       this._q('canvas').insertAdjacentHTML('beforebegin',`<div class="analog-meters" hidden>${this._analogMeter('Links')}${this._analogMeter('Rechts')}</div>`);
       this._q('.foot').firstElementChild.lastChild.textContent=' De visualisatie toont de sfeer van het ontwerp, niet het gemeten geluid.';
       this._q('.foot').lastElementChild.textContent='Audiobron: Music Assistant · MilkDrop-relay.';
-      this._q('.top').insertAdjacentHTML('afterend',`<details class="appearance"><summary>Kleuren & uiterlijk</summary><div class="appearance-selects"><label>Stijl<select data-appearance="skin" aria-label="Stijl">${Object.entries(SKINS).map(([id,s])=>`<option value="${id}">${s.name}</option>`).join('')}</select></label><label>Visualisatie<select data-appearance="visual" aria-label="Visualisatie"><option value="spectrum">Spectrum</option><option value="analog">Analoge VU-meters</option></select></label></div><div class="appearance-grid">${[['accent','Accentkleur'],['peak','Spectrumtop / naald'],['background','Achtergrond'],['meter','Meterverlichting']].map(([key,label])=>`<label class="color-field"><span>${label}</span><input type="color" data-color="${key}" aria-label="${label}"><output data-color-out="${key}"></output></label>`).join('')}</div><div class="color-presets" role="group" aria-label="Kleurcombinaties">${Object.entries(PALETTES).map(([id,p])=>`<button data-act="palette" data-palette="${id}">${p.name}</button>`).join('')}</div><p class="color-note">Je stijl, visualisatie en kleuren worden op dit apparaat bewaard. Elke stijl onthoudt zijn eigen kleurkeuze.</p><label class="online-toggle"><input type="checkbox" data-online-info> Online info over het nummer</label><p class="online-note">Uit: er gaat niets naar externe diensten. Aan: artiest, titel en album worden opgezocht bij MusicBrainz, Wikidata en Wikipedia (albumjaar, korte tekst over de artiest, albumhoes als Home Assistant er geen heeft). Bewaard in deze browser.</p><p class="color-status" role="status" aria-live="polite"></p></details>`);
+      this._q('.top').insertAdjacentHTML('afterend',`<details class="appearance"><summary>Kleuren & uiterlijk</summary><div class="appearance-selects"><label>Stijl<select data-appearance="skin" aria-label="Stijl">${Object.entries(SKINS).map(([id,s])=>`<option value="${id}">${s.name}</option>`).join('')}</select></label><label>Visualisatie<select data-appearance="visual" aria-label="Visualisatie"><option value="spectrum">Spectrum</option><option value="analog">Analoge VU-meters</option><option value="led">LED-spectrum (hifi)</option></select></label></div><div class="appearance-grid">${[['accent','Accentkleur'],['peak','Spectrumtop / naald'],['background','Achtergrond'],['meter','Meterverlichting']].map(([key,label])=>`<label class="color-field"><span>${label}</span><input type="color" data-color="${key}" aria-label="${label}"><output data-color-out="${key}"></output></label>`).join('')}</div><div class="color-presets" role="group" aria-label="Kleurcombinaties">${Object.entries(PALETTES).map(([id,p])=>`<button data-act="palette" data-palette="${id}">${p.name}</button>`).join('')}</div><p class="color-note">Je stijl, visualisatie en kleuren worden op dit apparaat bewaard. Elke stijl onthoudt zijn eigen kleurkeuze.</p><label class="online-toggle"><input type="checkbox" data-online-info> Online info over het nummer</label><p class="online-note">Uit: er gaat niets naar externe diensten. Aan: artiest, titel en album worden opgezocht bij MusicBrainz, Wikidata en Wikipedia (albumjaar, korte tekst over de artiest, albumhoes als Home Assistant er geen heeft). Bewaard in deze browser.</p><p class="color-status" role="status" aria-live="polite"></p></details>`);
       this._q('.appearance-selects').insertAdjacentHTML('beforeend','<label>Databron<select data-appearance="source" aria-label="Databron"><option value="live">Live Music Assistant</option><option value="demo">Demo-animatie</option></select></label>');
       this._q('.demo-line').insertAdjacentHTML('afterend','<p class="level-note" hidden>Beide meters tonen hetzelfde mono-bronsignaal vóór de boardinstellingen; geen afzonderlijke meting van de speakeruitgangen.</p>');
       this._q('.color-presets').insertAdjacentHTML('beforeend','<button data-act="default-colors">Standaard voor deze stijl</button>');
@@ -368,7 +373,7 @@
     }
     _updateLiveLabel(hasFrame){
       const live=this._source==='live',analog=this._visual==='analog';let text;
-      if(!live)text=(analog?'VU-demo':'Spectrumdemo')+' · geen live-audioanalyse';
+      if(!live)text=(analog?'VU-demo':this._visual==='led'?'LED-demo':'Spectrumdemo')+' · geen live-audioanalyse';
       else if(!this._demo)text='Live-meting gepauzeerd';
       else if(hasFrame)text='Live · mono-bronniveau';
       else if(this._st(this._cfg.entity)?.state!=='playing')text='Live · geen muziek';
@@ -765,7 +770,7 @@
       if(el.dataset.color)return;
       if(el.dataset.onlineInfo!==undefined){this._setOnline(el.checked);return;}
       if(el.dataset.appearance==='skin'){this._setSkin(el.value);return;}
-      if(el.dataset.appearance==='visual'){if(['spectrum','analog'].includes(el.value)){this._visual=el.value;this._applyColors(true);}return;}
+      if(el.dataset.appearance==='visual'){if(VISUALS.includes(el.value)){this._visual=el.value;this._applyColors(true);}return;}
       if(el.dataset.appearance==='source'){if(['live','demo'].includes(el.value)){this._source=el.value;this._stopLive();this._liveRetryAt=0;this._applyColors(true);}return;}
       if(el.id==='demo'){this._demo=el.checked;this._animate();return;}
       const id=el.dataset.entity; if(!id || !this._allowed.has(id))return;
@@ -954,6 +959,26 @@
       this._syncPresets();
       this._animate();
     }
+    _drawLed(ctx,w,h,t,tm,live,active,levels) {
+      const cols=w<420?12:16,rows=Math.max(8,Math.min(18,Math.floor(h/9))),gx=Math.max(2,Math.round(w/cols*.18)),gy=2;
+      const cw=(w-(cols-1)*gx)/cols,ch=(h-(rows-1)*gy)/rows,colors=this._canvasColors||{bar:'#ff3b24',peak:'#ffb38f',off:'#331010'};
+      if(!Array.isArray(this._ledPeaks)||this._ledPeaks.length!==cols)this._ledPeaks=Array.from({length:cols},()=>({v:0,until:0,step:0}));
+      const bars=Array.isArray(levels?.bars)?levels.bars:[],per=Math.max(1,Math.floor(bars.length/cols));
+      for(let c=0;c<cols;c++){
+        let amp=0;
+        if(live){for(let k=0;k<per;k++){const v=Number(bars[c*per+k]);if(Number.isFinite(v)&&v>amp)amp=v;}}
+        else if(active)amp=Math.max(.08,(.32+.46*Math.abs(Math.sin(c*.55+tm*.75))+.2*Math.sin(tm*3.3+c*1.9))*(1-c/cols*.4));
+        const lit=Math.round(Math.max(0,Math.min(1,amp))*rows),pk=this._ledPeaks[c];
+        if(!active)Object.assign(pk,{v:0,until:0,step:0});
+        else if(lit>=pk.v)Object.assign(pk,{v:lit,until:t+700,step:t});
+        else if(t>pk.until&&t-pk.step>70){pk.v=Math.max(lit,pk.v-1);pk.step=t;}
+        const x=c*(cw+gx);
+        for(let r=0;r<rows;r++){
+          ctx.fillStyle=r<lit?colors.bar:(r===pk.v-1&&pk.v>lit)?colors.peak:colors.off;
+          ctx.fillRect(x,h-(r+1)*ch-r*gy,cw,ch);
+        }
+      }
+    }
     _animate() {
       cancelAnimationFrame(this._raf);
       clearTimeout(this._timer);
@@ -981,7 +1006,8 @@
             const dpr=Math.min(window.devicePixelRatio||1,2);
             if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
             ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-            ctx.strokeStyle=this._canvasColors?.grid||'#29402b';ctx.lineWidth=.6;
+            if(this._visual==='led')this._drawLed(ctx,w,h,t,tm,live,active,levels);
+            else {ctx.strokeStyle=this._canvasColors?.grid||'#29402b';ctx.lineWidth=.6;
             for(let y=8;y<h;y+=22){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
             const n=48,gap=3,bw=(w-(n-1)*gap)/n;
             for(let i=0;i<n;i++){
@@ -992,7 +1018,7 @@
               const gradient=ctx.createLinearGradient(0,h,0,0);gradient.addColorStop(0,colors.bar);gradient.addColorStop(.6,colors.bar);gradient.addColorStop(1,colors.peak);
               ctx.fillStyle=gradient;ctx.fillRect(i*(bw+gap),h-bar,bw,bar);
               if(active&&bar>0){ctx.fillStyle=colors.peak;ctx.fillRect(i*(bw+gap),h-bar-4,bw,2);}
-            }
+            }}
           }
         }
         const p=this._nowPlaying()?.st,a=p?.attributes||{};

@@ -1,14 +1,14 @@
 # Multiroom Audio Dashboard
 
-Home Assistant-audiobediening met vier instelbare stijlen, spectrum of analoge bronmeters, eigen kleuren en optionele equalizerbediening. Voorheen Louder Studio Card.
+Home Assistant-audiobediening met vijf instelbare stijlen, spectrum, LED-spectrum of analoge bronmeters, eigen kleuren en optionele equalizerbediening. Voorheen Louder Studio Card.
 
-**Status: 2.2.0-beta.8.** Automatisch getest met fictieve HA-statussen en PCM-audio. Praktijktests per speaker/integratie staan nog open. GitHub kan geen apparaten bij jou thuis testen. Deze repository installeert niets automatisch in Home Assistant.
+**Status: 2.2.0-beta.9.** Automatisch getest met fictieve HA-statussen en PCM-audio. Praktijktests per speaker/integratie staan nog open. GitHub kan geen apparaten bij jou thuis testen. Deze repository installeert niets automatisch in Home Assistant.
 
 Snel naar: [Kleuren en stijl](#waar-stel-ik-dit-in) · [Andere speakers kiezen](#andere-slimme-speakers-toevoegen) · [Installeren via de Marketplace](#installeren-via-de-marketplace).
 
 ## Zo ziet het eruit
 
-De beelden hieronder zijn screenshots van de werkende kaart met fictieve spelers en demo-audio. Ze tonen het uiterlijk; de bewegende meters zie je in Home Assistant. Iedere stijl kan een spectrum of analoge meters gebruiken en heeft eigen instelbare kleuren.
+De beelden hieronder zijn screenshots van de werkende kaart met fictieve spelers en demo-audio. Ze tonen het uiterlijk; de bewegende meters zie je in Home Assistant. Iedere stijl kan een spectrum, LED-spectrum of analoge meters gebruiken en heeft eigen instelbare kleuren.
 
 ### Modern spectrum
 
@@ -25,6 +25,14 @@ De beelden hieronder zijn screenshots van de werkende kaart met fictieve spelers
 ### Retro spectrum
 
 ![Retro spectrum: klassieke spectrumstijl met groene en oranje accenten](https://raw.githubusercontent.com/tlpeter/multiroom-audio-dashboard/main/docs/images/retro-desktop.png)
+
+### Hifi rack
+
+In de stijl van een jaren-80 graphic equalizer: een rood LED-spectrum met piekhold en equalizerschuiven die eruitzien als echte faders. Met **Live Music Assistant** als databron toont het LED-spectrum hetzelfde mono-bronsignaal als het gewone spectrum (vóór de boardinstellingen, geen apart links/rechts); met **Demo-animatie** is het alleen sfeer.
+
+![Hifi rack: rood LED-spectrum met piekhold](https://raw.githubusercontent.com/tlpeter/multiroom-audio-dashboard/main/docs/images/rack-desktop.png)
+
+![Hifi rack: 15-bands equalizer met faders in hardwarestijl](https://raw.githubusercontent.com/tlpeter/multiroom-audio-dashboard/main/docs/images/rack-eq.png)
 
 ## Waar stel ik dit in?
 
@@ -137,11 +145,11 @@ players:
 
 **Oudere Home Assistant (vóór 2026.11):** voeg de repository in HACS toe via menu → **Aangepaste repositories**, type **Dashboard**, en installeer daar.
 
-Zonder Marketplace: plaats het releasebestand `louder-amplifier-card.js` in `/config/www/multiroom-audio-dashboard/`, registreer `/local/multiroom-audio-dashboard/louder-amplifier-card.js?v=2.2.0-beta.8` als module en herlaad. Een HA-herstart is niet nodig voor deze frontendresource.
+Zonder Marketplace: plaats het releasebestand `louder-amplifier-card.js` in `/config/www/multiroom-audio-dashboard/`, registreer `/local/multiroom-audio-dashboard/louder-amplifier-card.js?v=2.2.0-beta.9` als module en herlaad. Een HA-herstart is niet nodig voor deze frontendresource.
 
 ## Uiterlijk en bediening
 
-- Modern spectrum, Retro spectrum, Vintage hifi en Midnight studio; analoge meters of spectrum onafhankelijk van de stijl.
+- Modern spectrum, Retro spectrum, Vintage hifi, Midnight studio en Hifi rack; spectrum, LED-spectrum of analoge meters onafhankelijk van de stijl.
 - Accent, spectrumtop/naald, achtergrond en meterverlichting. Iedere stijl onthoudt zijn eigen kleurkeuze per browser.
 - Afspelen/pauze/stop, vorige/volgende, volume, mute, volumestappen, aan/uit, bron, native geluidsprofiel, positie, shuffle en herhalen, uitsluitend wanneer de HA-speler de functie aanbiedt.
 - **Speler ↗** opent de native HA-bediening voor overige functies en groepering, voor zover de integratie die aanbiedt.

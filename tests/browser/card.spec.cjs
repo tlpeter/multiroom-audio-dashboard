@@ -11,7 +11,7 @@ async function open(page){
   await page.getByText('Kleuren & uiterlijk',{exact:true}).click();
 }
 
-for(const skin of ['modern','retro','vintage','midnight']){
+for(const skin of ['modern','retro','vintage','midnight','rack']){
   test('style '+skin+' renders without sending device commands',async({page},testInfo)=>{
     await open(page);await page.getByRole('combobox',{name:'Stijl',exact:true}).selectOption(skin);
     await expect(page.locator('.studio')).toHaveAttribute('data-skin',skin);
@@ -19,6 +19,7 @@ for(const skin of ['modern','retro','vintage','midnight']){
     await expect(page.getByRole('slider',{name:'Groepsvolume',exact:true})).toBeEnabled();
     if(skin==='vintage')await expect(page.locator('.analog-meters')).toBeVisible();
     else await expect(page.locator('.analog-meters')).toBeHidden();
+    if(skin==='rack'){await expect(page.getByRole('combobox',{name:'Visualisatie',exact:true})).toHaveValue('led');await expect(page.locator('canvas.spectrum')).toBeVisible();}
     await expect(page.locator('#commands')).toHaveText('Geen opdrachten.');
     // Capture the real rendered UI for documentation; all data is synthetic.
     if(skin==='vintage')await page.locator('.appearance').screenshot({path:testInfo.outputPath('appearance-settings.png')});
@@ -204,9 +205,9 @@ test('Music Assistant search finds and plays results on the main player only aft
   await page.locator('.music-search').screenshot({path:testInfo.outputPath('music-search-mobile.png')});
 });
 
-test('all four styles fit a mobile viewport',async({page},testInfo)=>{
+test('all five styles fit a mobile viewport',async({page},testInfo)=>{
   await page.setViewportSize({width:390,height:844});await open(page);
-  for(const skin of ['modern','retro','vintage','midnight']){
+  for(const skin of ['modern','retro','vintage','midnight','rack']){
     await page.getByRole('combobox',{name:'Stijl',exact:true}).selectOption(skin);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     expect(overflow,skin+' should fit the page width').toBe(false);
